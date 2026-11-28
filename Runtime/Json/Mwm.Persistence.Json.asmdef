@@ -1,0 +1,8 @@
+{
+  "name": "Mwm.Persistence.Json",
+  "rootNamespace": "Mwm.Persistence.Json",
+  "references": ["Mwm.Persistence"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"],
+  "noEngineReferences": true
+}

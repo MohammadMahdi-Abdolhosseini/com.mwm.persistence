@@ -1,0 +1,7 @@
+{
+  "name": "Mwm.Persistence.Encryption",
+  "rootNamespace": "Mwm.Persistence.Encryption",
+  "references": ["Mwm.Persistence"],
+  "noEngineReferences": true,
+  "overrideReferences": true
+}

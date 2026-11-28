@@ -1,0 +1,8 @@
+{
+  "name": "Mwm.Persistence.Editor.Tests",
+  "rootNamespace": "Mwm.Persistence.Tests",
+  "references": ["Mwm.Persistence", "Mwm.Persistence.Json", "Mwm.Persistence.Files", "Mwm.Persistence.PlayerPrefs", "Mwm.Persistence.Encryption"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

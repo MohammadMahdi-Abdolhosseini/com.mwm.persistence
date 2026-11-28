@@ -1,0 +1,6 @@
+{
+  "name": "Mwm.Persistence.PlayerPrefs",
+  "rootNamespace": "Mwm.Persistence.PlayerPrefs",
+  "references": ["Mwm.Persistence"],
+  "overrideReferences": true
+}

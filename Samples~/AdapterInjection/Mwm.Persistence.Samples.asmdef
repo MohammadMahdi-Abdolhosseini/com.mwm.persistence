@@ -1,0 +1,11 @@
+{
+  "name": "Mwm.Persistence.Samples",
+  "rootNamespace": "Mwm.Persistence.Samples",
+  "references": [
+    "Mwm.Persistence",
+    "Mwm.Persistence.Json",
+    "Mwm.Persistence.Encryption",
+    "Mwm.Persistence.Files",
+    "Mwm.Persistence.PlayerPrefs"
+  ]
+}

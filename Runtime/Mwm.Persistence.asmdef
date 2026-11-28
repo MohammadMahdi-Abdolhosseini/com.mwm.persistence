@@ -1,0 +1,6 @@
+{
+  "name": "Mwm.Persistence",
+  "rootNamespace": "Mwm.Persistence",
+  "overrideReferences": true,
+  "noEngineReferences": true
+}
