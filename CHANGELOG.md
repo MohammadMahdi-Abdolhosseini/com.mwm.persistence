@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1]
+
+- Named the sample save values and storage suffixes while preserving existing document names, keys, and storage paths.
+- Declared the Editor test assembly's Newtonsoft.Json reference explicitly.
+
 ## [0.1.0] - 2026-11-28
 
 - Extracted a typed persistence contract and JSON filesystem adapter from Deckfleet and Porrang.

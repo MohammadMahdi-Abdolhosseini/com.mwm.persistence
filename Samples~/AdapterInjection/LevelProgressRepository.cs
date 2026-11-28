@@ -12,6 +12,9 @@ namespace Mwm.Persistence.Samples
 
     public sealed class LevelProgressRepository
     {
+        private const string ProgressDocumentName = "level_progress";
+        private const string LevelKeyPrefix = "level_";
+
         private readonly ISaveStore saves;
 
         public LevelProgressRepository(ISaveStore saves)
@@ -37,6 +40,6 @@ namespace Mwm.Persistence.Samples
             saves.DeleteAsync(GetAddress(level), cancellationToken);
 
         private static SaveAddress GetAddress(int level) =>
-            new SaveAddress("level_progress", FormattableString.Invariant($"level_{level}"));
+            new SaveAddress(ProgressDocumentName, FormattableString.Invariant($"{LevelKeyPrefix}{level}"));
     }
 }
