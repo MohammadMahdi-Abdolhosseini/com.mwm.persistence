@@ -7,7 +7,7 @@
 
 ## [0.1.0] - 2026-11-28
 
-- Extracted a typed persistence contract and JSON filesystem adapter from Deckfleet and Porrang.
+- Added a typed persistence contract and JSON filesystem adapter.
 - Kept the keyed JSON format and adopted temporary-file replacement for writes.
 - Fixed per-key deletion to preserve other entries in the same file.
 - Introduced the asynchronous `ISaveStore` contract and storage-neutral save addresses.

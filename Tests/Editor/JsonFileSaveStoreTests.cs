@@ -31,7 +31,7 @@ namespace Mwm.Persistence.Tests
         }
 
         [Test]
-        public async Task ReadsDeckfleetLevelProgress()
+        public async Task ReadsExistingLevelProgress()
         {
             File.WriteAllText(Path.Combine(root, "level_6.save"),
                 "{\"level_6\":{\"stars\":3,\"completed\":true}}");
@@ -43,7 +43,7 @@ namespace Mwm.Persistence.Tests
         }
 
         [Test]
-        public async Task ReadsAndUpdatesPorrangEconomyData()
+        public async Task ReadsAndUpdatesExistingEconomyData()
         {
             const string file = "economy.save";
             File.WriteAllText(Path.Combine(root, file),
