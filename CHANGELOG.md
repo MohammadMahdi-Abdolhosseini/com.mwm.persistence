@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.2] - 2026-11-29
+
+- Add the package adoption skill and update the integration guidance.
+
 ## [0.1.1]
 
 - Named the sample save values and storage suffixes while preserving existing document names, keys, and storage paths.
