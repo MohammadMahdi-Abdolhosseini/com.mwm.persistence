@@ -1,24 +1,26 @@
 ---
 name: mwm-persistence
-description: Use when using com.mwm.persistence for Unity saves through JSON files or PlayerPrefs, or migrating legacy ISavable data.
+description: Use when adding Unity file or PlayerPrefs saves, encrypted storage, or migrating a legacy ISavable workflow.
 ---
 
-# MWM persistence
+# MWM Persistence
 
-## Implementations
+## How to use
 
-Construct `JsonSaveStore` once per backing store and inject `ISaveStore`. Select `FileSaveDocumentStorage` or `PlayerPrefsSaveDocumentStorage` at startup. Use stable `SaveAddress` values and await I/O. For encryption wrap the adapter with `EncryptedSaveDocumentStorage` and inject the game's cipher.
+Choose an `ISaveDocumentStorage` adapter at bootstrap and wrap it with `JsonSaveStore`. Use `FileSaveDocumentStorage` for file-capable targets or `PlayerPrefsSaveDocumentStorage` on Unity's main thread. Gameplay assemblies reference `Mwm.Persistence` and accept the resulting `ISaveStore`. The bootstrap also references the JSON and concrete adapter assemblies. Import **Adapter Injection** for both configurations.
+
+## Implementation
+
+- Use a stable `SaveAddress` for each collection and key. On load check `Found` before applying the value so a missing entry and a stored default remain distinct.
+- For optional encryption, wrap either storage adapter with `EncryptedSaveDocumentStorage` and supply the game's stable 32-byte key to `AesCbcHmacSaveDocumentCipher`. Keep plaintext debug saves in their own namespace.
+- For migration, inventory the old directory or namespace, collection layout, keys, and payloads. Validate representative existing saves, then explicitly migrate or start fresh when switching backends.
 
 ## Best practices
 
-Map legacy `.save` filename stems to collections and retain the exact entry keys. Exercise representative level and user-created content data against copies of actual saves. Backend or encryption switches require an explicit migration decision.
+Share one store instance per save directory or namespace so writes to sibling entries are serialized. Commit a reward and its deduplication marker together when they are one game operation. Surface malformed data or write failures so callers can recover. Verify target storage limits and preserve reflected save DTOs when needed for IL2CPP.
 
-## Verify the integration
+## Verify
 
-Run persistence Edit Mode tests and round-trip representative fixtures on the intended player target.
+Exercise new, existing, and malformed saves, concurrent writes to sibling entries, and a forced restart after saving on each target adapter.
 
-## Use cases
-
-Save progress snapshots to JSON files. Use PlayerPrefs for small settings; use encrypted storage when the game supplies a cipher and key policy.
-
-For complete setup and dependency details, read README.md and package.json from the installed package or its matching Git tag. Check the project manifest and lockfile for the revision actually in use.
+For exact dependencies and supported versions, check the installed package's README and package.json and match them to the project's manifest and lockfile.
