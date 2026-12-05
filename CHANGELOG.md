@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.3] - 2026-12-05
+
+- Update the README and package adoption skill.
+
 ## [0.1.2] - 2026-11-29
 
 - Add the package adoption skill and update the integration guidance.

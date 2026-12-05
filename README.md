@@ -5,7 +5,7 @@ An asynchronous save API with file and chunked PlayerPrefs storage. The package 
 To install the public release, choose **Install package from git URL** in Unity Package Manager and enter:
 
 ```text
-https://github.com/MohammadMahdi-Abdolhosseini/com.mwm.persistence.git#v0.1.0
+https://github.com/MohammadMahdi-Abdolhosseini/com.mwm.persistence.git#v0.1.3
 ```
 
 This package is available under the [MIT License](LICENSE.md).
@@ -62,3 +62,9 @@ The [injection examples](Samples~/AdapterInjection/README.md) show both modes wi
 ## Verify
 
 Run `Mwm.Persistence.Editor.Tests` in the Unity Test Runner's Edit Mode. For a disk or Git dependency, add `com.mwm.persistence` to the consuming project's `testables` array and enable Unity Test Framework. Verify storage and serialization on the actual build target. [Unity package tests](https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/cus-pkg-development/cus-tests)
+
+## Adoption guide
+
+Distinguish a missing save with `Found` before applying defaults. Share one `JsonSaveStore` per storage namespace and verify existing saves before changing adapters or encryption settings.
+
+See the [package skill](.agents/skills/mwm-persistence/SKILL.md) for implementation, migration, and verification guidance.

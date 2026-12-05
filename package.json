@@ -1,6 +1,6 @@
 {
   "name": "com.mwm.persistence",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "displayName": "MWM Persistence",
   "description": "An asynchronous save store for keyed game data with JSON file and chunked PlayerPrefs adapters.",
   "unity": "6000.0",
