@@ -53,6 +53,33 @@ Change the adapter at bootstrap. Files and PlayerPrefs have separate data. Choos
 
 ## Optional encryption
 
+### Recoverable profile files
+
+Use `RecoverableFileSaveDocumentStorage` for one complete profile collection. Call `Create` only during
+explicit profile creation in a dedicated directory. Use `Open` for existing profiles. Keep its file
+lease alive until the game stops using the profile.
+
+```csharp
+using var storage = RecoverableFileSaveDocumentStorage.Open(profileDirectory, "profile");
+ISaveStore saves = new JsonSaveStore(storage);
+```
+
+Assign attempt and pending receipt to one key, progression to another, and the ledger to another
+within this collection. Share one store and serialize game commands. Each write commits two copies
+of the entire collection under one commit record. A damaged copy is retained, and the adapter can
+read the other copy when it verifies against that record. If the record or both copies cannot be
+verified, surface `SaveRecoveryRequiredException` and block profile mutations. After an ambiguous
+publish, dispose the session, reopen the adapter and rebuild the game services from persisted state.
+Validate the deserialized profile and reconcile pending receipts before opening gameplay. Keep
+corrupt profile files and never recreate the profile as a recovery action.
+
+The adapter verifies byte integrity. For encryption, wrap it in `EncryptedSaveDocumentStorage`
+before constructing the JSON store. Run `dotnet run --project Tests~/Recovery.Tests.csproj` from
+the package root. The harness uses the .NET SDK's Newtonsoft.Json assembly and verifies interruption
+boundaries on the Windows filesystem. Mobile runtime and power-loss behavior are unverified.
+
+### Encryption composition
+
 Wrap either document adapter in `EncryptedSaveDocumentStorage` and pass it to `JsonSaveStore`. Use the raw file adapter for readable debug JSON. Give plaintext and encrypted builds separate directories or PlayerPrefs namespaces. Encrypted storage rejects plaintext, and changing modes starts with the selected storage location.
 
 The game supplies one stable, random 32-byte key to `AesCbcHmacSaveDocumentCipher` for all its targets. Installations using the same key and collection name can read the same encrypted document across storage adapters. A key distributed with the game can be extracted from the build. Verify the cipher in each Unity player target before release.
